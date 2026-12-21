@@ -7,7 +7,7 @@ NamDocs is a browser extension for reading, printing, and working with web conte
 1. Download or clone this repository. If you downloaded a ZIP, extract it first.
 2. Open `chrome://extensions` in Chrome or `edge://extensions` in Edge.
 3. Turn on **Developer mode**, then select **Load unpacked**.
-4. Choose the folder that directly contains [manifest.json](manifest.json). In the development workspace, that folder is `UsefulDocs`.
+4. Choose the folder that directly contains [manifest.json](manifest.json). In the development workspace, that folder is `NamDocs`.
 5. Open the browser's Extensions menu and pin **NamDocs** to the toolbar for easy access.
 
 You can load the source directly without building it. After updating the files, select **Reload** on the NamDocs card and reopen the popup. If the browser reports a missing manifest, check that you selected the folder containing `manifest.json`.
