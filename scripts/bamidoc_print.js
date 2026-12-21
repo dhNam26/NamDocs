@@ -52,7 +52,7 @@
         #ufs-doc-reader span[role=status] {margin-right:auto;font-weight:600}
         #ufs-doc-reader button {font:600 14px system-ui; background:#284b49; color:white; min-height:44px; padding:10px 16px; border:0; border-radius:8px; cursor:pointer}
         #ufs-doc-reader button:nth-of-type(2) {background:#086b56}
-        #ufs-doc-reader > div:first-child::before {content:"DocTools";font:750 19px system-ui;letter-spacing:-.6px;border-right:1px solid #719d91;padding-right:18px;margin-right:8px}
+        #ufs-doc-reader > div:first-child::before {content:"NamDocs";font:750 19px system-ui;letter-spacing:-.6px;border-right:1px solid #719d91;padding-right:18px;margin-right:8px}
         #ufs-doc-reader button:focus-visible {outline:3px solid #ffb779;outline-offset:3px}
         #ufs-doc-reader button:hover {filter:brightness(1.18)}
         #ufs-doc-reader button:disabled {opacity:.45;cursor:wait}

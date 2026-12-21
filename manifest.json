@@ -1,14 +1,14 @@
 {
   "manifest_version": 3,
-  "name": "Useful Scripts - DocTools",
-  "short_name": "DocTools",
+  "name": "NamDocs",
+  "short_name": "NamDocs",
   "version": "3.1.1",
   "description": "Đọc và in nội dung web trên Studocu, Scribd, SlideShare. Tùy chỉnh cách đọc, tra cứu và xử lý bảng ngay trên tab hiện tại.",
   "permissions": ["activeTab", "scripting", "storage"],
   "optional_permissions": ["bookmarks"],
   "icons": {"16":"icons/16.png","32":"icons/32.png","48":"icons/48.png","128":"icons/128.png"},
   "action": {
-    "default_title": "Mở DocTools",
+    "default_title": "Mở NamDocs",
     "default_popup": "popup.html",
     "default_icon": {"16":"icons/16.png","32":"icons/32.png","48":"icons/48.png","128":"icons/128.png"}
   },

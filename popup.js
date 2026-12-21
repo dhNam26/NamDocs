@@ -57,7 +57,7 @@ function explain(tool){
   if(tool.isExport||tool.id==="drivePdf")parts.push(el("p","Chỉ tải được khi tài khoản Google có quyền."));
   modal(tool.name,...parts);
 }
-$("#help").onclick=()=>modal("Hướng dẫn DocTools",el("p","Chọn tên công cụ để xem từng bước. Gõ từ khóa vào ô tìm kiếm trước khi mở Hướng dẫn để thu gọn danh sách."),...tools.filter(t=>match(t,input.value)).map(t=>{
+$("#help").onclick=()=>modal("Hướng dẫn NamDocs",el("p","Chọn tên công cụ để xem từng bước. Gõ từ khóa vào ô tìm kiếm trước khi mở Hướng dẫn để thu gọn danh sách."),...tools.filter(t=>match(t,input.value)).map(t=>{
   const box=el("details");box.append(el("summary",t.name),el("p",t.detail||t.guide));return box;
 }),...[
   "Chọn công cụ để chạy trên tab đang mở. Dùng / để tìm kiếm và bấm ngôi sao để ưu tiên công cụ trong Truy cập nhanh vào lần mở sau.",
