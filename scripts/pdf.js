@@ -1,5 +1,7 @@
 ﻿import reader from "./bamidoc_print.js";
 
+import {downloadSharePoint} from "./sharepoint.js";
+
 export function exportUrl(id, raw) {
   const current=new URL(raw);
   const type={googleDocs:"document",googleSheets:"spreadsheets",googleSlides:"presentation"}[id];
@@ -35,6 +37,8 @@ export function drivePdf(){
 }
 
 const rows=[
+  ["sharePoint","Tải tệp SharePoint","Lưu tệp SharePoint hoặc OneDrive","down",/\.sharepoint\.com$/,
+    "Mở riêng tệp trên SharePoint hoặc OneDrive cơ quan, trường học (*.sharepoint.com). Chờ PDF hiện ra rồi chọn Tải tệp SharePoint để lưu bản PDF đang xem. Nếu đã đổi tệp, hãy tải lại trang trước. Với các tệp khác, tiện ích yêu cầu SharePoint tải bản gốc trong tab mới. Nếu bị từ chối, hãy xin chủ sở hữu cấp quyền tải."],
   ["studocu","PDF Studocu","In các trang đã hiển thị","book",/(^|\.)studocu\.(com|vn)$/,
     "Mở tài liệu trên Studocu.com hoặc Studocu.vn. Chọn PDF Studocu và giữ tab ở phía trước để trang web tải nội dung khi cuộn. Đối chiếu số trang và cảnh báo ảnh. Chọn In / Lưu PDF, sau đó chọn Lưu dưới dạng PDF. Trang chưa hiển thị sẽ không được tự mở khóa."],
   ["scribd","PDF Scribd","Ghép các lớp chữ và ảnh","book",/(^|\.)scribd\.com$/,
@@ -58,8 +62,8 @@ export function pdfTools(pageAction){
   return rows.map(([id,name,hint,icon,host,detail])=>{
     const isReader=["studocu","scribd","slideshare"].includes(id);
     const isExport=id.startsWith("google");
-    const func=isReader?reader.contentScript.onClick:id==="drivePdf"?drivePdf:isExport?exportUrl:pageAction;
-    const aliases={studocu:"trình đọc PDF studocu",scribd:"trình đọc PDF scribd",slideshare:"trình đọc PDF slideshare",drivePdf:"gg pdf gg drive google pdf ggdrive_downloadPdf",googleDocs:"gg docs ggdrive_downloadDoc",googleSlides:"gg slides",googleSheets:"gg sheets"};
+    const func=id==="sharePoint"?downloadSharePoint:isReader?reader.contentScript.onClick:id==="drivePdf"?drivePdf:isExport?exportUrl:pageAction;
+    const aliases={sharePoint:"tải file share point onedrive microsoft 365 download",studocu:"trình đọc PDF studocu",scribd:"trình đọc PDF scribd",slideshare:"trình đọc PDF slideshare",drivePdf:"gg pdf gg drive google pdf ggdrive_downloadPdf",googleDocs:"gg docs ggdrive_downloadDoc",googleSlides:"gg slides",googleSheets:"gg sheets"};
     return {id,name,hint,icon,detail,host,isReader,isExport,aliases:aliases[id]||"",group:"Tải và in PDF",func,args:func===pageAction?[id]:[]};
   });
 }
